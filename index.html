@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generative Art Studio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="canvas-wrap">
+      <canvas id="artCanvas"></canvas>
+      <div class="info-overlay" id="infoOverlay">
+        Click to interact with the canvas
+      </div>
+    </div>
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">Generative Art Studio</div>
+      </div>
+      <div class="algo-tabs" id="algoTabs">
+        <button class="algo-tab active" onclick="setAlgo(this, 'flow')">
+          Flow Field
+        </button>
+        <button class="algo-tab" onclick="setAlgo(this, 'noise')">
+          Noise Landscape
+        </button>
+        <button class="algo-tab" onclick="setAlgo(this, 'lsystem')">
+          L-System Trees
+        </button>
+        <button class="algo-tab" onclick="setAlgo(this, 'voronoi')">
+          Voronoi Cells
+        </button>
+        <button class="algo-tab" onclick="setAlgo(this, 'spiral')">
+          Phyllotaxis Spiral
+        </button>
+        <button class="algo-tab" onclick="setAlgo(this, 'mandelbrot')">
+          Mandelbrot Set
+        </button>
+        <button class="algo-tab" onclick="setAlgo(this, 'reaction')">
+          Reaction Diffusion
+        </button>
+        <button class="algo-tab" onclick="setAlgo(this, 'attractors')">
+          Strange Attractor
+        </button>
+      </div>
+      <div class="ctrl-section">
+        <div class="ctrl-section-title">Parameters</div>
+        <div class="ctrl">
+          <div class="ctrl-label">
+            <span>Complexity</span
+            ><span class="ctrl-val" id="cv-complexity">50</span>
+          </div>
+          <input
+            type="range"
+            id="complexity"
+            min="1"
+            max="100"
+            value="50"
+            oninput="
+              document.getElementById('cv-complexity').textContent = this.value;
+              regenerate();
+            "
+          />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-label">
+            <span>Speed / Scale</span
+            ><span class="ctrl-val" id="cv-scale">50</span>
+          </div>
+          <input
+            type="range"
+            id="scale"
+            min="1"
+            max="100"
+            value="50"
+            oninput="
+              document.getElementById('cv-scale').textContent = this.value;
+              regenerate();
+            "
+          />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-label">
+            <span>Density</span><span class="ctrl-val" id="cv-density">50</span>
+          </div>
+          <input
+            type="range"
+            id="density"
+            min="1"
+            max="100"
+            value="50"
+            oninput="
+              document.getElementById('cv-density').textContent = this.value;
+              regenerate();
+            "
+          />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-label">
+            <span>Mutation / Chaos</span
+            ><span class="ctrl-val" id="cv-chaos">30</span>
+          </div>
+          <input
+            type="range"
+            id="chaos"
+            min="0"
+            max="100"
+            value="30"
+            oninput="
+              document.getElementById('cv-chaos').textContent = this.value;
+              regenerate();
+            "
+          />
+        </div>
+      </div>
+      <div class="ctrl-section">
+        <div class="ctrl-section-title">Color Palette</div>
+        <div class="color-presets" id="colorPresets"></div>
+      </div>
+      <div class="ctrl-section">
+        <div class="ctrl-section-title">Canvas</div>
+        <div class="ctrl">
+          <div class="ctrl-label">
+            <span>Background</span><span class="ctrl-val" id="cv-bg">Dark</span>
+          </div>
+          <input
+            type="range"
+            id="bgSlider"
+            min="0"
+            max="255"
+            value="6"
+            oninput="updateBg(this.value)"
+          />
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-label">
+            <span>Opacity Trail</span
+            ><span class="ctrl-val" id="cv-trail">0.05</span>
+          </div>
+          <input
+            type="range"
+            id="trailSlider"
+            min="1"
+            max="100"
+            value="5"
+            oninput="
+              trailAlpha = this.value / 100;
+              document.getElementById('cv-trail').textContent =
+                trailAlpha.toFixed(2);
+            "
+          />
+        </div>
+      </div>
+      <div class="action-btns">
+        <button class="act-btn primary" onclick="regenerate()">
+          Regenerate
+        </button>
+        <button class="act-btn" onclick="toggleAnim()">Pause / Resume</button>
+        <button class="act-btn" onclick="clearCanvas()">Clear</button>
+        <button class="act-btn" onclick="downloadCanvas()">Export PNG</button>
+        <button class="act-btn" onclick="randomize()">Randomize All</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
